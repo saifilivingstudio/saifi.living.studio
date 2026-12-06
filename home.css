@@ -262,3 +262,40 @@ button,summary{font:inherit;color:inherit}
   .disc .snap{left:18px;top:340px;width:104px;height:138px;border-radius:18px}
   .hero .lead{max-width:32ch}
 }
+
+/* ---- phone: less scrolling (swipe rows, 2-col gallery, tighter spacing) ---- */
+@media (max-width:640px){
+  html .sec{padding-top:52px;padding-bottom:52px}
+  html .sec-s,html .sec-m{padding-top:44px;padding-bottom:44px}
+  html .hero .hero-text{padding-top:4px;padding-bottom:44px}
+  html .hero .disc{margin-bottom:8px}
+  /* long card lists become sideways swipe rows; the next card peeks in */
+  html .sgrid,html .snaps,html .trio,html .acards,html .ncr-grid,html .steps,html .panel.work div:has(> .rowf){display:flex;flex-wrap:nowrap;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:4px 20px 18px;scroll-padding-left:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch;justify-content:flex-start}
+  html .sgrid::-webkit-scrollbar,html .snaps::-webkit-scrollbar,html .trio::-webkit-scrollbar,html .acards::-webkit-scrollbar,html .ncr-grid::-webkit-scrollbar,html .steps::-webkit-scrollbar,html .panel.work div:has(> .rowf)::-webkit-scrollbar{display:none}
+  html .sgrid>*,html .trio>*,html .acards>*,html .ncr-grid>*,html .panel.work .rowf>*{flex:0 0 82%;max-width:none;scroll-snap-align:start}
+  html .steps>*{flex:0 0 72%;scroll-snap-align:start}
+  html .panel.work .rowf{display:contents}
+  html .panel.work div:has(> .rowf){flex-direction:row!important}
+  html .panel.work .rowf>*{flex:0 0 82%!important}
+  html .panel.work .card,html .panel.work .rowf>.tile{height:380px!important;min-height:0!important;margin:0}
+  html .snaps{padding-bottom:40px}
+  html .snaps>.snap2{flex:0 0 62%;max-width:none;scroll-snap-align:start}
+  html .snap2 img{height:240px}
+  html .sc .ph2{height:200px}
+  html .trio .card,html .ncr-grid .card{height:340px}
+  html .acards .acard{height:320px}
+  /* services page: shorter photos */
+  html .sblock .sphoto .card{height:240px}
+  /* work gallery: two columns */
+  html .works{columns:2;column-gap:10px}
+  html .works figure{margin-bottom:10px;border-radius:16px}
+  html .works figcaption{left:8px;bottom:8px;padding:6px 10px;font-size:12px}
+  /* closing panel: the 3-step slip repeats the process section */
+  html .closing .slip{display:none}
+  html .bigphone{margin-top:36px}
+  /* footer links in two columns */
+  html .foot-top{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;padding-top:40px}
+  html .foot-top .about{grid-column:1/-1}
+  html .fl{min-width:0}
+  html .fl a{padding:4px 0;font-size:15px}
+}
