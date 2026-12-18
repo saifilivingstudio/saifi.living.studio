@@ -385,7 +385,7 @@ section{position:relative}
 .big-quote .tr{font-size:var(--s2);line-height:1.5;color:var(--graphite)}
 .big-quote .who{font-size:var(--s1);color:var(--oak-ink);font-weight:500}
 
-/* years: a measured line from 1991 to today */
+/* years: a measured line from 1996 to today */
 .years-title{font-size:var(--s6);max-width:16ch;margin-bottom:clamp(40px,5vw,64px)}
 .years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);position:relative;padding-top:36px}
 .years::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--forest)}
