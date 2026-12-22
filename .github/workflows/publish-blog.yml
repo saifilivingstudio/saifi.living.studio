@@ -1,0 +1,39 @@
+name: Publish today's blog post
+
+# Branch blog-queue holds one ready commit per day, dated 09:00 IST. This moves main to the newest one that is due;
+# Vercel then deploys main. A missed day is caught up by the next run. Built by _build/v4/queue_blog.py.
+on:
+  schedule:
+    - cron: "37 3 * * *" # 09:07 IST
+    - cron: "37 7 * * *" # 13:07 IST, in case GitHub skips the first run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Move main to the post that is due
+        id: move
+        run: |
+          old=$(git rev-parse origin/main)
+          due=$(git rev-list -1 --before="${NOW:-now}" origin/blog-queue)
+          if git merge-base --is-ancestor "$due" "$old"; then echo "Nothing due"; exit 0; fi
+          git push origin "$due:refs/heads/main"
+          echo "pages=$(git diff --name-only --diff-filter=A "$old" "$due" -- '*.html' | xargs)" >> "$GITHUB_OUTPUT"
+      - name: Check the page is live and tell Bing
+        if: steps.move.outputs.pages
+        env:
+          PAGES: ${{ steps.move.outputs.pages }}
+        run: |
+          for page in $PAGES; do
+            url="https://www.saifilivingstudio.in/$page"
+            curl -fsS --retry 30 --retry-delay 15 --retry-all-errors -o /dev/null "$url"
+            curl -sS -o /dev/null -w "$page is live, IndexNow says %{http_code}\n" "https://api.indexnow.org/indexnow?url=$url&key=14145e42ca6e379eac2fc313b46f788e"
+          done

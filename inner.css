@@ -204,3 +204,18 @@
 .hero2-text{position:relative;z-index:3}
 .hero2-photo::before{width:calc(100% + 150px);left:calc(50% + 24px)}
 @media (max-width:900px){.hero2-photo::before{width:calc(100% + 100px);left:50%}}
+
+/* blog post */
+.post{max-width:820px}
+.post>*+*{margin-top:20px}
+.post h2{font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.15;color:var(--forest)}
+.post>h2{margin-top:52px}
+.post p{font-size:18px;line-height:1.6;color:var(--body)}
+.post .listcard{padding-bottom:30px}
+.post .listcard p{margin-top:12px}
+.post p a,.post td a{text-decoration:underline;text-underline-offset:3px}
+.post .note{font-size:15px}
+.tblw{overflow-x:auto}
+.post table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.post th,.post td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid rgba(47,59,47,.18)}
+@media (max-width:640px){.post table{font-size:14.5px}.post th,.post td{padding-right:8px}}

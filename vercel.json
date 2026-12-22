@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "blog-queue": false } },
   "headers": [
     {
       "source": "/fonts/(.*)",
